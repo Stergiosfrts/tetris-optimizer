@@ -20,6 +20,7 @@ To run the program, you need to have [Go](https://go.dev/) installed on your sys
 
 ```bash
 go run . <InputFile.txt>
+```
 
 ##📄 Input File Format
 
