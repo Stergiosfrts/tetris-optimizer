@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"os"
+
+	handlers "main.go/internal"
 )
 
 // Point represents a single 2D coordinate cell on the grid matrix.
@@ -25,7 +27,7 @@ func main() {
 	}
 
 	// Read, parse, and validate all tetromino blocks from the provided file
-	lines, err := ReadAndValidate(os.Args[1])
+	lines, err := handlers.ReadAndValidate(os.Args[1])
 	if err != nil {
 		fmt.Println("Error:", err) // It will print the error
 		os.Exit(1)                 // Stops the program
@@ -41,14 +43,14 @@ func main() {
 	}
 
 	// Initialize the square matrix grid filled with '.' using the calculated starting size
-	finalBoard := CreateBoard(startingSize)
+	finalBoard := handlers.CreateBoard(startingSize)
 
 	// Keep trying to solve, expanding the board only when ALL combinations fail.
 	// We pass '0' as the third argument to start with the first tetromino.
-	for !Solve(lines, finalBoard, 0) {
-		finalBoard = ResizeBoard(finalBoard)
+	for !handlers.Solve(lines, finalBoard, 0) {
+		finalBoard = handlers.ResizeBoard(finalBoard)
 	}
 
 	// Output the final solved grid configuration to the standard output
-	PrintBoard(finalBoard)
+	handlers.PrintBoard(finalBoard)
 }

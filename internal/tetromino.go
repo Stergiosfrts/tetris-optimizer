@@ -1,4 +1,4 @@
-package main
+package handlers
 
 // ShiftToZero normalizes a tetromino's coordinates by shifting it
 // to the top-left corner (0,0). This provides a predictable baseline for placement.
